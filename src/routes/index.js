@@ -5,7 +5,7 @@ const { pdfController, chatController } = require("../controller");
 const router = express.Router();
 
 const upload = multer({
-  dest: "uploads/pdfs",
+  dest: "src/uploads/pdfs",
 });
 
 router.post(
