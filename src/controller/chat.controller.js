@@ -1,6 +1,7 @@
 const { llm } = require("../config/ollama");
 const { client } = require("../config/qdrant");
 const { getEmbeddingForQuery } = require("../utils/embed");
+const { reRank } = require("../utils/rerank");
 
 const chat = async (req, res) => {
   try {
@@ -12,16 +13,12 @@ const chat = async (req, res) => {
       limit: 10,
     });
 
-    const filteredResults = searchResult.filter(item => item.score > 0.7);
+    const filteredResults = searchResult;
 
-    console.log(
-      filteredResults.map((item) => ({
-        score: item.score,
-        chunk: item.payload.chunkIndex,
-      })),
-    );
-
-    const context = filteredResults.map((item) => item.payload.text).join("\n\n");
+    const rankedChunks = await reRank(query, filteredResults);
+    const context = rankedChunks
+      .map((index) => filteredResults[index - 1].payload.text)
+      .join("\n\n");
 
     const prompt = `
 You are a PDF assistant.
