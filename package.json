@@ -1,0 +1,24 @@
+{
+  "name": "chat_pdf_rag",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon ./src/index.js",
+    "collection": "node ./scripts/create-collection.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@langchain/ollama": "^1.2.7",
+    "@qdrant/js-client-rest": "^1.18.0",
+    "axios": "^1.16.1",
+    "express": "^5.2.1",
+    "langchain": "^1.4.4",
+    "multer": "^2.1.1",
+    "ollama": "^0.6.3",
+    "pdf-parse": "^2.4.5"
+  }
+}
