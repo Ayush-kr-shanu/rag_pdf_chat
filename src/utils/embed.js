@@ -1,4 +1,5 @@
 const axios = require("axios");
+const { OllamaEmbeddings } = require("@langchain/ollama");
 
 async function chunkText(text, chunkSize = 1000, overlap = 200) {
   console.log("Chunking text...", text);
@@ -32,6 +33,7 @@ async function getEmbeddingForQuery(query) {
         input: query,
       },
     );
+    console.log(embeddingResponse.data.embeddings)
     return embeddingResponse.data.embeddings[0];
   } catch (error) {
     console.error("Error fetching embedding for query:", error);

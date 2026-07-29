@@ -12,6 +12,7 @@ const chat = async (req, res) => {
       vector: embedding,
       limit: 10,
     });
+    console.log(searchResult)
 
     const filteredResults = searchResult;
 
